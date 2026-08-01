@@ -1,0 +1,12 @@
+# 装依赖：pip install -r requirements.txt
+#
+# 版本下限的依据写在每行后面。上限一律不锁——教学项目宁可跟着上游走，
+# 也不要三个月后因为锁死的版本装不上。
+
+streamlit>=1.30          # 网页界面。1.29 起 st.map 才支持 color/size 参数
+requests>=2.31           # 调高德 Web 服务 API
+pandas>=2.0              # 结果表、CSV 读写、st.dataframe 的数据结构
+
+# 坐标转换（WGS-84 / GCJ-02 / BD-09）用项目内的 coord_transform.py，
+# 它只依赖标准库 math，不需要 pyproj —— 少一个编译型依赖，
+# Streamlit Cloud 部署快很多，也不会在 Windows 上卡住。
